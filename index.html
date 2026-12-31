@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Energia di casa</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="story.css">
+</head>
+<body data-vista="quantita">
+
+  <!-- Filtro fisso in alto -->
+  <header class="bar">
+    <div class="wrap bar-in">
+      <h1 class="brand"><i class="mark" aria-hidden="true"></i>Energia di casa</h1>
+      <div class="seg" id="seg-vista" role="tablist" aria-label="Tipo di analisi">
+        <button type="button" data-vista="quantita" class="on">Consumi</button>
+        <button type="button" data-vista="economica">Spesa</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="cap" id="mese">
+      <h2>Come sta andando questo mese?</h2>
+       <p class="note" id="n-mese"></p>
+      <div class="stats due">
+      <div class="stat s-draw"><span>Prelevati finora (kWh)</span><strong id="k-mese">–</strong><em id="e-mese"></em></div>
+      <div class="stat"><span>Spesa stimata a fine mese</span><strong id="i-mese">–</strong><em id="ei-mese"></em><em id="ci-mese"></em><em id="cm-mese"></em></div>
+    </div>
+      <div class="seg" id="seg-rif" role="group" aria-label="Confronta con">
+      <button type="button" data-rif="mese" class="on">Mese scorso</button>
+      <button type="button" data-rif="anno">Anno scorso</button>
+      </div>
+      <div class="chart short" id="ch-mese" role="img" aria-label="Prelievo giornaliero del mese in corso a confronto con il mese scorso"></div>
+      <p class="testo" id="t-mese"></p>
+     
+    </section>
+
+    <section class="cap scelta" id="scelta">
+      <h2>Vuoi capire meglio i consumi o la spesa?</h2>
+      <button type="button" data-vista="quantita">Analizza i consumi</button>
+      <button type="button" data-vista="economica">Analizza la spesa</button>
+    </section>
+
+    <div data-vista-sezione="quantita">
+      <section class="cap" id="q-mesi"><h2>Rispetto ai mesi scorsi, come sto andando?</h2>
+        <p class="note">Seleziona due mesi per confrontarli.</p></section>
+        <div class="chart" id="ch-mesi" style="height:360px" role="img" aria-label="Prelievo degli ultimi 12 mesi"></div>
+        <section> <p class="note">* mese in corso, dati parziali.</p></section>
+        <p class="testo" id="t-mesi"></p>
+       <section class="cap" id="q-confronto"><h2>Questo mese è diverso da un altro che scelgo io?</h2>
+        <p class="note">Tocca un giorno per vedere il dettaglio.</p></section>
+      <div class="chart short" id="ch-conf" role="img" aria-label="Prelievo giornaliero dei mesi scelti"></div>
+        <p class="testo" id="t-conf"></p>
+        <section class="cap" id="q-giorno"><h2>Quando prelevo durante la giornata?</h2>
+          <p class="note" id="n-giorno"></p></section>
+        <label class="lbl" for="d-giorno">Giorno</label> <input type="date" id="d-giorno">
+        <div class="chart short" id="ch-giorno" role="img" aria-label="Prelievo quartorario del giorno scelto"></div>
+        <p class="testo" id="t-giorno"></p>
+            </div>
+
+    <div data-vista-sezione="economica">
+      <section class="cap" id="e-comp">
+  <h2>Da cosa è fatta la bolletta?</h2>
+  <p class="note" id="n-comp"></p>
+</section>
+<div class="seg" id="seg-comp-periodo" role="group" aria-label="Periodo">
+  <button type="button" data-n="0" class="on">Tutto</button>
+  <button type="button" data-n="24">24 mesi</button>
+  <button type="button" data-n="12">12 mesi</button>
+  <button type="button" data-n="6">6 mesi</button>
+</div>
+<div class="seg" id="seg-comp-loc" role="group" aria-label="Location">
+  <button type="button" data-loc="G" class="on">G</button>
+  <button type="button" data-loc="C">C</button>
+  <button type="button" data-loc="all">Tutte</button>
+</div>
+<div class="chart" id="ch-comp" style="height:360px" role="img" aria-label="Composizione percentuale della bolletta negli ultimi 12 mesi"></div>
+<p class="testo" id="t-comp"></p>
+<p class="status" id="s-comp" role="status"></p>
+            <section class="cap" id="e-rap">
+        <h2>Quanto pesano le regole rispetto al prezzo dell'energia?</h2>
+        <p class="note" id="n-rap"></p>
+      </section>
+      <div class="seg" id="seg-rap-periodo" role="group" aria-label="Periodo">
+        <button type="button" data-n="0" class="on">Tutto</button>
+        <button type="button" data-n="24">24 mesi</button>
+        <button type="button" data-n="12">12 mesi</button>
+        <button type="button" data-n="6">6 mesi</button>
+      </div>
+      <div class="seg" id="seg-rap-loc" role="group" aria-label="Location">
+        <button type="button" data-loc="G" class="on">G</button>
+        <button type="button" data-loc="C">C</button>
+        <button type="button" data-loc="all">Tutte</button>
+      </div>
+      <div class="chart" id="ch-rap" style="height:360px" role="img" aria-label="Rapporto tra costo dei consumi pagato e prezzo F0, mese per mese"></div>
+      <p class="testo" id="t-rap"></p>
+      <p class="status" id="s-rap" role="status"></p>
+      <section class="cap" id="e-cg">
+  <h2>Quanto spendevo con luce e gas, e quanto spendo oggi?</h2>
+  <p class="note" id="n-cg"></p>
+</section>
+<div class="seg" id="seg-cg-vista" role="group" aria-label="Vista">
+  <button type="button" data-v="crono" class="on">Cronologica</button>
+  <button type="button" data-v="mese">Stesso mese</button>
+</div>
+<div class="chart" id="ch-cg" style="height:360px" role="img" aria-label="Costo mensile delle utenze in C (luce e gas) e in G (solo luce)"></div>
+<p class="testo" id="t-cg"></p>
+<p class="status" id="s-cg" role="status"></p>
+      <section class="cap"><h2>Quanto posso risparmiare cambiando fornitore?</h2><div class="segnaposto">Effetto fornitore ed effetto regole tra due periodi.</div></section>
+      <section class="cap"><h2>Quanto sto spendendo?</h2><div class="segnaposto">Costo variabile giornaliero e costo mensile.</div></section>
+    </div>
+
+    <!-- Dashboard esplorativa: markup e script esistenti, invariati -->
+    <section class="cap" id="esplora">
+      <h2>Confronta quello che vuoi</h2>
+      <dl class="meta">
+        <div><dt>Unità</dt><dd id="m-unit">kWh</dd></div>
+        <div><dt>Granularità</dt><dd id="m-grain">–</dd></div>
+        <div><dt>Fonte dati</dt><dd id="m-source">–</dd></div>
+        <div><dt>Ultimo mese disponibile</dt><dd id="m-last">–</dd></div>
+      </dl>
+
+      <section class="controls" aria-label="Impostazioni della vista">
+        <div class="ctl">
+          <span class="lbl">Periodo</span>
+          <div class="seg" id="seg-range">
+            <button data-range="all" class="on">Tutto il periodo</button>
+            <button data-range="custom">Personalizzato</button>
+          </div>
+          <span class="dates" id="dates" hidden>
+            <input type="date" id="d-from" aria-label="Dal">
+            <span>–</span>
+            <input type="date" id="d-to" aria-label="Al">
+          </span>
+        </div>
+        <div class="ctl">
+          <span class="lbl">Granularità</span>
+          <div class="seg" id="seg-grain">
+            <button data-grain="year">Anno</button>
+            <button data-grain="month" class="on">Mese</button>
+            <button data-grain="day">Giorno</button>
+            <button data-grain="quarter">15 minuti</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="crumbs" id="crumbs" aria-label="Percorso di dettaglio"></nav>
+
+      <section class="stats" aria-label="Totali e picchi del periodo mostrato">
+        <div class="stat s-draw"><span>Prelievo dalla rete</span><strong id="k-draw">–</strong><em>kWh</em></div>
+        <div class="stat s-feed"><span>Immissione in rete</span><strong id="k-feed">–</strong><em>kWh</em></div>
+        <div class="stat"><span id="l-pdraw">Picco di prelievo</span><strong id="k-pdraw">–</strong><em id="d-pdraw"></em></div>
+        <div class="stat"><span id="l-peak">Picco di immissione</span><strong id="k-peak">–</strong><em id="d-peak"></em></div>
+      </section>
+
+      <section class="panel">
+        <div class="tabs" role="tablist">
+          <button role="tab" class="on" data-tab="chart">Grafico</button>
+          <button role="tab" data-tab="table">Tabella</button>
+          <span class="hintline" id="hint">Clicca un punto per scendere nel dettaglio</span>
+        </div>
+        <div class="body" id="tab-chart">
+          <h2>Andamento</h2>
+          <div class="chart" id="ch-main" role="img" aria-label="Grafico a linee di prelievo e immissione"></div>
+          <h2>Confronto per periodo</h2>
+          <div class="chart short" id="ch-bar" role="img" aria-label="Grafico a barre di prelievo e immissione"></div>
+        </div>
+        <div class="body" id="tab-table" hidden>
+          <div class="tablewrap"><table id="tbl"></table></div>
+          <p class="note" id="tbl-note"></p>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </section>
+      <p class="foot">Valori in kWh. Nella vista a 15 minuti l'energia è convertita in potenza media (kW).</p>
+    </section>
+
+    <!-- Capitolo ibrido (consumi + spesa): NON ha data-vista-sezione, quindi è sempre visibile -->
+    <section class="cap" id="fasce">
+      <h2>Mi conviene una tariffa a fasce?</h2>
+      <p class="note" id="n-fasce"></p>
+      <p class="note">Inserisci i prezzi dell'energia (€/kWh) nella stessa forma del tuo F0. Per una bioraria usa lo stesso prezzo in F2 e in F3. Nessun dato viene salvato.</p>
+
+      <div class="seg" id="seg-fasce-modo" role="group" aria-label="Consumi da usare">
+        <button type="button" data-modo="storico" class="on">I miei consumi</button>
+        <button type="button" data-modo="manuale">Altri consumi</button>
+      </div>
+
+      <div class="seg" id="seg-fasce-corso" role="group" aria-label="Mese in corso">
+        <button type="button" data-corso="no" class="on">Solo mesi completi</button>
+        <button type="button" data-corso="si">Mostra il mese in corso</button>
+      </div>
+
+      <div class="fasce-input" id="fasce-manuale" hidden>
+        <div class="fasce-campo"><label class="lbl" for="c-kwh">Consumo annuo (kWh)</label><input type="text" inputmode="decimal" id="c-kwh"></div>
+        <div class="fasce-campo"><label class="lbl" for="c-q1">% in F1</label><input type="text" inputmode="decimal" id="c-q1"></div>
+        <div class="fasce-campo"><label class="lbl" for="c-q2">% in F2</label><input type="text" inputmode="decimal" id="c-q2"></div>
+        <div class="fasce-campo"><label class="lbl" for="c-q3">% in F3</label><input type="text" inputmode="decimal" id="c-q3"></div>
+      </div>
+
+      <div class="fasce-input">
+        <div class="fasce-campo"><label class="lbl" for="p-f0">Prezzo attuale (F0)</label><input type="text" inputmode="decimal" id="p-f0"></div>
+        <div class="fasce-campo"><label class="lbl" for="p-f1">Prezzo F1</label><input type="text" inputmode="decimal" id="p-f1"></div>
+        <div class="fasce-campo"><label class="lbl" for="p-f2">Prezzo F2</label><input type="text" inputmode="decimal" id="p-f2"></div>
+        <div class="fasce-campo"><label class="lbl" for="p-f3">Prezzo F3</label><input type="text" inputmode="decimal" id="p-f3"></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span>Prelievi in F1</span><strong id="k-fasce-f1">–</strong><em id="e-fasce-f1"></em></div>
+        <div class="stat"><span>Soglia di convenienza</span><strong id="k-fasce-soglia">–</strong><em id="e-fasce-soglia"></em></div>
+        <div class="stat"><span>Differenza annua stimata</span><strong id="k-fasce-delta">–</strong><em id="e-fasce-delta"></em></div>
+      </div>
+
+      <div class="chart" id="ch-fasce" style="height:340px" role="img" aria-label="Quota mensile dei prelievi per fascia F1, F2, F3 con la soglia di convenienza della tariffa a fasce"></div>
+      <p class="testo" id="t-fasce"></p>
+      <p class="status" id="s-fasce" role="status"></p>
+    </section>
+
+    <section id="comparatore">
+  <h2>Quale fornitore conviene?</h2>
+  <p class="nota">Inserisci le offerte a prezzo fisso trovate sui siti dei fornitori. Nessun dato viene salvato.</p>
+
+  <div class="comp-parametri">
+    <label>Consumo annuo (kWh)
+      <input id="comp-consumo" type="number" min="0">
+    </label>
+    <label>Potenza contatore (kW)
+      <input id="comp-potenza" type="text" inputmode="decimal" value="3">
+    </label>
+    <label>Residente
+      <select id="comp-residente">
+        <option value="si">Sì</option>
+        <option value="no">No</option>
+      </select>
+    </label>
+  </div>
+  <p id="comp-consumo-nota" class="nota"></p>
+
+  <div id="comp-offerte"></div>
+  <button type="button" id="comp-aggiungi">Aggiungi offerta</button>
+
+  <p id="comp-esito"></p>
+  <div id="comp-grafico-linee" style="height:320px"></div>
+  <div id="comp-grafico-classifica" style="height:220px"></div>
+</section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="data.js"></script>
+  <script src="calcolo_bolletta.js"></script>
+  <script src="story.js"></script>
+  <script src="quantita.js"></script>
+  <script src="economica.js"></script>
+  <script src="rapporto_f0.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="Confronto_costi.js"></script>
+  <script src="fasce.js"></script>
+  <script src="comparatore.js"></script>
+</body>
+</html>

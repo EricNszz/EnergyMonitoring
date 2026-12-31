@@ -1,0 +1,18 @@
+{
+  "Potenza contatore": 4.5,
+  "Commercializzazione al dettaglio": 7.95,
+  "Dispacciamento parte fissa": null,
+  "DISPbt": null,
+  "F0": 0.0934,
+  "Perdite di rete": 0.1,
+  "Disp.": 0.014642,
+  "Corrisp mercato capacità": null,
+  "Dispacciamento forfettario": null,
+  "Quota fissa_TraspCont": 1.92,
+  "Quota potenza": 1.976567,
+  "Quota energia_TraspCont": 0.014730000000000002,
+  "ASOS": 0.031515,
+  "ARIM": 0.001638,
+  "IVA": 0.1,
+  "Accisa": 0.0227
+}
